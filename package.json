@@ -1,0 +1,24 @@
+{
+  "name": "ai-agent-masterclass",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/streams.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.15.0",
+  "dependencies": {
+    "@langchain/google-genai": "^2.3.2",
+    "@langchain/openai": "^1.5.13",
+    "@langchain/openrouter": "^0.4.13",
+    "@tavily/core": "^0.7.13",
+    "dotenv": "^18.0.3",
+    "langchain": "^1.5.12",
+    "zod": "^4.6.5"
+  }
+}
