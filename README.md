@@ -70,12 +70,12 @@ The browser sends chat requests to `POST /api/chat`:
 ```json
 {
   "message": "What is an AI agent?",
-  "webSearch": true,
+  "webSearch": false,
   "history": []
 }
 ```
 
-The endpoint streams responses as server-sent events. Set `webSearch` to `false` to answer without the Tavily tools. The server accepts user and assistant messages from the most recent 20 valid history entries.
+The endpoint streams responses as server-sent events. Web search is off unless `webSearch` is explicitly set to `true`. The server accepts user and assistant messages from the most recent 20 valid history entries.
 
 ## Project structure
 

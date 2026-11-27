@@ -151,7 +151,7 @@ const server = http.createServer(async (req, res) => {
         return;
       }
 
-      const agent = body.webSearch === false ? agentChat : agentWithTools;
+      const agent = body.webSearch === true ? agentWithTools : agentChat;
       const stream = await agent.stream(
         { messages: toMessages(body.history, message) },
         { streamMode: "messages" },

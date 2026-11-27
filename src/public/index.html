@@ -694,12 +694,12 @@
             <div class="composer-bottom">
               <div class="composer-tools">
                 <button
-                  class="tool-button search-active"
+                  class="tool-button"
                   type="button"
                   id="webSearchToggle"
-                  aria-pressed="true"
+                  aria-pressed="false"
                 >
-                  ● ⌕ Web search <span id="searchState">On</span>
+                  ● ⌕ Web search <span id="searchState">Off</span>
                 </button>
 
                 <button class="tool-button" type="button" id="clearButton">
@@ -737,7 +737,7 @@
     const searchState = document.getElementById("searchState");
     const toast = document.getElementById("toast");
 
-    let webSearchEnabled = true;
+    let webSearchEnabled = false;
     let isSending = false;
     let toastTimer;
     let conversation = [];
