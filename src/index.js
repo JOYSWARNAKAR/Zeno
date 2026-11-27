@@ -202,6 +202,6 @@ const server = http.createServer(async (req, res) => {
   res.end(JSON.stringify({ error: "Not found." }));
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, "0.0.0.0", () => {
   console.log(`Zeno workspace running at http://localhost:${PORT}`);
 });
