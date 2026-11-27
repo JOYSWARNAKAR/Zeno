@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base { * { box-sizing: border-box; } html { scroll-behavior: smooth; } body { margin: 0; font-family: "DM Sans", sans-serif; } button, textarea { font: inherit; } }
+.side-label { @apply px-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#96a096]; }
+.research-paper-grid { background-image: linear-gradient(rgba(79,112,87,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(79,112,87,.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to bottom, black, transparent 82%); }
+.research-window { animation: rise-in .75s cubic-bezier(.2,.7,.2,1) both; }
+.research-feature { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.research-feature:hover { transform: translateY(-4px); border-color: #bfd2c1; box-shadow: 0 18px 45px -32px rgba(39,75,49,.28); }
+.side-item { @apply flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs text-[#7b867d] transition hover:bg-white hover:text-[#405247]; }
+.side-item.active { @apply bg-white font-medium text-[#405247] shadow-sm; }
+.typing-dot { display: block; width: 5px; height: 5px; border-radius: 999px; background: #6d9278; animation: bounce 1s infinite ease-in-out; } .delay-1 { animation-delay: .14s; } .delay-2 { animation-delay: .28s; } @keyframes bounce { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(16px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+html, body, #root { min-height: 100%; }
+body, #root, main, aside, section, footer, header, article, form, textarea { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+
+html[data-theme="dark"] { color-scheme: dark; background: #121914; }
+html[data-theme="dark"] body { background: #121914; color: #e4ebe4; }
+html[data-theme="dark"] [class*="bg-[#"],
+html[data-theme="dark"] [class*="bg-white"] { background-color: #1b251e !important; }
+html[data-theme="dark"] [class*="text-[#"] { color: #c2cdc3 !important; }
+html[data-theme="dark"] [class*="border-[#"] { border-color: #344238 !important; }
+html[data-theme="dark"] .bg-emerald-100 { background-color: #244130 !important; }
+html[data-theme="dark"] .text-emerald-700 { color: #b4d6bd !important; }
+html[data-theme="dark"] .bg-rose-100 { background-color: #472b2a !important; }
+html[data-theme="dark"] .text-rose-700 { color: #ecc0ba !important; }
+html[data-theme="dark"] .bg-blue-100 { background-color: #263b50 !important; }
+html[data-theme="dark"] .text-blue-700 { color: #bdd5ea !important; }
+html[data-theme="dark"] [class~="bg-[#28563e]"] { background-color: #416e50 !important; }
+html[data-theme="dark"] [class~="bg-[#214a37]"] { background-color: #31553c !important; }
+html[data-theme="dark"] .dark-toggle { background: #1b251e !important; border-color: #3b4c3d !important; color: #d7e3d7 !important; }
+html[data-theme="dark"] .dark-toggle:hover { background: #29382c !important; }
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea { color: #e4ebe4; }
+html[data-theme="dark"] .research-paper-grid { opacity: .45; }
