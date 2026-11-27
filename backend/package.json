@@ -1,0 +1,19 @@
+{
+  "name": "zeno-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "cli": "node src/streams.js",
+    "example": "node src/chat.js"
+  },
+  "dependencies": {
+    "@langchain/openai": "^1.5.13",
+    "@tavily/core": "^0.7.13",
+    "dotenv": "^18.0.3",
+    "langchain": "^1.5.12",
+    "zod": "^4.6.5"
+  }
+}
