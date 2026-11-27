@@ -1,4 +1,4 @@
-import { ArrowUp, BookOpen, Check, FileSearch, Globe2, Search, Sparkles, Square, Trash2 } from "lucide-react";
+import { ArrowUp, BookOpen, Check, FileSearch, Globe2, Search, Sparkles, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Logo } from "../components/Logo";
@@ -100,7 +100,7 @@ export function WorkspacePage() {
           </div>
           <div className="flex items-center gap-2">
             <ThemeToggle compact />
-            <button onClick={reset} className="rounded-lg p-2 text-[#9aa39b] transition hover:bg-[#f1f3ef] hover:text-[#526157]" aria-label="Clear conversation"><Trash2 size={16} /></button>
+            <a href="https://github.com/JOYSWARNAKAR/" target="_blank" rel="noreferrer" className="rounded-lg p-2 text-[#9aa39b] transition hover:bg-[#f1f3ef] hover:text-[#526157]" aria-label="Open GitHub profile" title="GitHub profile"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49.99.11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12.01 12.01 0 0 0 24 12C24 5.37 18.63 0 12 0z" /></svg></a>
             <span className="rounded-lg border border-[#e3e8e1] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#748077]"><FileSearch size={12} className="mr-1 inline text-[#64856b]" /> Research assistant</span>
           </div>
         </header>
