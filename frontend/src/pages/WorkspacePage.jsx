@@ -1,10 +1,12 @@
 import { ArrowUp, BookOpen, Check, FileSearch, Globe2, Search, Sparkles, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { UserButton, useAuth } from "@clerk/react";
 import { Link } from "react-router-dom";
 import { Logo } from "../components/Logo";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { WorkspaceSidebar } from "../components/WorkspaceSidebar";
 import { streamChat } from "../lib/chat";
+import { clearChatHistory, loadChatHistory, saveChatHistory } from "../lib/chatHistory";
 
 const suggestions = [
   ["Understand a concept", "Break down complex topics into simple explanations.", "Explain AI agents in simple terms."],
@@ -14,7 +16,9 @@ const suggestions = [
 ];
 
 export function WorkspacePage() {
+  const { getToken, isLoaded, userId } = useAuth();
   const [messages, setMessages] = useState([]);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
   const [input, setInput] = useState("");
   const [webSearch, setWebSearch] = useState(false);
   const [sending, setSending] = useState(false);
@@ -23,11 +27,27 @@ export function WorkspacePage() {
   const requestControllerRef = useRef(null);
 
   useEffect(() => {
+    if (!isLoaded) return;
+    setHistoryLoaded(false);
+    setMessages(loadChatHistory(userId));
+    setHistoryLoaded(Boolean(userId));
+  }, [isLoaded, userId]);
+
+  useEffect(() => {
+    if (!historyLoaded || !userId) return undefined;
+    const timeout = window.setTimeout(() => saveChatHistory(userId, messages), 300);
+    return () => window.clearTimeout(timeout);
+  }, [historyLoaded, messages, userId]);
+
+  useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, sending]);
 
   function reset() {
-    if (!sending) setMessages([]);
+    if (!sending) {
+      clearChatHistory(userId);
+      setMessages([]);
+    }
   }
 
   function stop() {
@@ -55,6 +75,7 @@ export function WorkspacePage() {
         message,
         history,
         webSearch,
+        getToken,
         signal: controller.signal,
         onToken: (token) => {
           answer += token;
@@ -100,7 +121,7 @@ export function WorkspacePage() {
           </div>
           <div className="flex items-center gap-2">
             <ThemeToggle compact />
-            <a href="https://github.com/JOYSWARNAKAR/" target="_blank" rel="noreferrer" className="rounded-lg p-2 text-[#9aa39b] transition hover:bg-[#f1f3ef] hover:text-[#526157]" aria-label="Open GitHub profile" title="GitHub profile"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49.99.11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12.01 12.01 0 0 0 24 12C24 5.37 18.63 0 12 0z" /></svg></a>
+            <UserButton />
             <span className="rounded-lg border border-[#e3e8e1] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#748077]"><FileSearch size={12} className="mr-1 inline text-[#64856b]" /> Research assistant</span>
           </div>
         </header>
@@ -149,7 +170,7 @@ function Welcome({ onPrompt }) {
 function Message({ message }) {
   return (
     <article className="flex gap-3">
-      <div className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-xs font-bold ${message.role === "assistant" ? "bg-[#eaf2eb] text-[#5d8265]" : "bg-[#e9ece7] text-[#627067]"}`}>{message.role === "assistant" ? <Sparkles size={15} /> : "JD"}</div>
+      {message.role === "assistant" && <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#eaf2eb] text-[#5d8265]"><Sparkles size={15} /></div>}
       <div className="min-w-0 flex-1">
         <div className="mb-1.5 text-xs font-semibold text-[#49574d]">{message.role === "assistant" ? "Zeno research" : "You"}<span className="ml-2 font-normal text-[#a0a8a0]">{message.streaming ? "researching..." : message.stopped ? "stopped" : "just now"}</span></div>
         {message.streaming && !message.content ? <div className="flex gap-1 py-2"><i className="typing-dot" /><i className="typing-dot delay-1" /><i className="typing-dot delay-2" /></div> : <p className={`whitespace-pre-wrap text-sm leading-7 ${message.error ? "text-rose-500" : message.role === "user" ? "inline-block rounded-xl rounded-tl-sm bg-[#edf0eb] px-3.5 py-2 text-[#506055]" : "text-[#647168]"}`}>{message.content}</p>}
