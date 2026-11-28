@@ -1,4 +1,4 @@
-import { ArrowUpRight, Menu } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { Show, UserButton } from "@clerk/react";
 import { Logo } from "./Logo";
@@ -20,7 +20,6 @@ export function ShowcaseNav() {
           </Show>
           <Show when="signed-in"><UserButton /></Show>
           <ThemeToggle compact />
-          <Link to="/workspace" className="rounded-lg border border-[#dfe6dc] p-2 text-[#53705b] md:hidden" aria-label="Open workspace"><Menu size={20} /></Link>
         </div>
       </nav>
     </header>
