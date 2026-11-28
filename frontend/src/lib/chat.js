@@ -2,8 +2,10 @@ import axios from "axios";
 
 const api = axios.create({
   // Vite proxies /api to the Node backend during local development.
-  // Set VITE_API_BASE_URL when the frontend and backend are hosted separately.
-  baseURL: import.meta.env.VITE_API_BASE_URL || "/api",
+  // Set VITE_API_URL to the backend origin when the frontend and backend are hosted separately.
+  baseURL: import.meta.env.VITE_API_URL
+    ? `${import.meta.env.VITE_API_URL.replace(/\/$/, "")}/api`
+    : "/api",
 });
 
 function errorMessage(error) {
@@ -17,7 +19,7 @@ function errorMessage(error) {
   }
   if (typeof data === "object" && data?.error) return data.error;
   if (typeof data === "string" && /<\s*!doctype\s+html/i.test(data)) {
-    return "The chat request reached a web page instead of the backend API. Check VITE_API_BASE_URL and that the backend is running.";
+    return "The chat request reached a web page instead of the backend API. Check VITE_API_URL and that the backend is running.";
   }
   if (error.code === "ERR_NETWORK") {
     return "Could not reach the chat backend. Check that it is running and that the API URL is configured.";
@@ -71,7 +73,7 @@ export async function streamChat({ message, history, webSearch, signal, getToken
     const contentType = response.headers["content-type"] || "";
     if (!contentType.includes("text/event-stream")) {
       if (typeof response.data === "string" && /<\s*!doctype\s+html/i.test(response.data)) {
-        throw new Error("The chat request reached a web page instead of the backend API. Check VITE_API_BASE_URL and that the backend is running.");
+        throw new Error("The chat request reached a web page instead of the backend API. Check VITE_API_URL and that the backend is running.");
       }
       const data = response.data;
       throw new Error(data?.error || "The backend returned an unexpected response instead of a chat stream.");
