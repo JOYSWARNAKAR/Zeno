@@ -44,9 +44,17 @@ export async function requireClerkAuth(req, res, next) {
     });
 
     if (!authState.isAuthenticated) {
-      sendJson(res, 401, { error: "Sign in to use the research desk." });
-      return;
-    }
+  console.error("Clerk authentication rejected:", {
+    status: authState.status,
+    reason: authState.reason,
+    message: authState.message,
+  });
+
+  sendJson(res, 401, {
+    error: "Sign in to use the research desk.",
+  });
+  return;
+}
 
     req.authState = authState;
   } catch (error) {
