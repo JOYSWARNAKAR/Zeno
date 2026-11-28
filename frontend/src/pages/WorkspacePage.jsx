@@ -1,4 +1,4 @@
-import { ArrowUp, BookOpen, Check, FileSearch, Globe2, Search, Sparkles, Square } from "lucide-react";
+import { ArrowUp, BookOpen, Check, FileSearch, Globe2, Plus, Search, Sparkles, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { UserButton, useAuth } from "@clerk/react";
 import { Link } from "react-router-dom";
@@ -122,7 +122,8 @@ export function WorkspacePage() {
           <div className="flex items-center gap-2">
             <ThemeToggle compact />
             <UserButton />
-            <span className="rounded-lg border border-[#e3e8e1] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#748077]"><FileSearch size={12} className="mr-1 inline text-[#64856b]" /> Research assistant</span>
+            <button type="button" onClick={reset} className="flex items-center gap-1.5 rounded-lg bg-[#28563e] px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#1d472f] md:hidden"><Plus size={13} /> New research</button>
+            <span className="hidden rounded-lg border border-[#e3e8e1] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#748077] md:inline-flex md:items-center"><FileSearch size={12} className="mr-1 inline text-[#64856b]" /> Research assistant</span>
           </div>
         </header>
 
