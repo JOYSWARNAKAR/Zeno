@@ -115,7 +115,7 @@ export function WorkspacePage() {
             <Link to="/" className="md:hidden"><Logo /></Link>
             <span className="hidden h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_#34d399] md:block" />
             <div>
-              <span className="block text-sm font-semibold text-[#344139]">Research desk</span>
+              <span className="hidden text-sm font-semibold text-[#344139] sm:block">Research desk</span>
               <span className="hidden text-[10px] text-[#98a199] sm:block">Ask, explore, and follow the sources</span>
             </div>
           </div>
