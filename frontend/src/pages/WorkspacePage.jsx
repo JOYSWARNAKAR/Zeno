@@ -1,10 +1,12 @@
-import { ArrowUp, BookOpen, Check, FileSearch, Globe2, Search, Sparkles, Square, Trash2 } from "lucide-react";
+import { ArrowUp, BookOpen, Check, FileSearch, Globe2, Search, Sparkles, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { UserButton, useAuth } from "@clerk/react";
 import { Link } from "react-router-dom";
 import { Logo } from "../components/Logo";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { WorkspaceSidebar } from "../components/WorkspaceSidebar";
 import { streamChat } from "../lib/chat";
+import { clearChatHistory, loadChatHistory, saveChatHistory } from "../lib/chatHistory";
 
 const suggestions = [
   ["Understand a concept", "Break down complex topics into simple explanations.", "Explain AI agents in simple terms."],
@@ -14,7 +16,9 @@ const suggestions = [
 ];
 
 export function WorkspacePage() {
+  const { getToken, isLoaded, userId } = useAuth();
   const [messages, setMessages] = useState([]);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
   const [input, setInput] = useState("");
   const [webSearch, setWebSearch] = useState(false);
   const [sending, setSending] = useState(false);
@@ -23,11 +27,27 @@ export function WorkspacePage() {
   const requestControllerRef = useRef(null);
 
   useEffect(() => {
+    if (!isLoaded) return;
+    setHistoryLoaded(false);
+    setMessages(loadChatHistory(userId));
+    setHistoryLoaded(Boolean(userId));
+  }, [isLoaded, userId]);
+
+  useEffect(() => {
+    if (!historyLoaded || !userId) return undefined;
+    const timeout = window.setTimeout(() => saveChatHistory(userId, messages), 300);
+    return () => window.clearTimeout(timeout);
+  }, [historyLoaded, messages, userId]);
+
+  useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, sending]);
 
   function reset() {
-    if (!sending) setMessages([]);
+    if (!sending) {
+      clearChatHistory(userId);
+      setMessages([]);
+    }
   }
 
   function stop() {
@@ -55,6 +75,7 @@ export function WorkspacePage() {
         message,
         history,
         webSearch,
+        getToken,
         signal: controller.signal,
         onToken: (token) => {
           answer += token;
@@ -100,7 +121,7 @@ export function WorkspacePage() {
           </div>
           <div className="flex items-center gap-2">
             <ThemeToggle compact />
-            <button onClick={reset} className="rounded-lg p-2 text-[#9aa39b] transition hover:bg-[#f1f3ef] hover:text-[#526157]" aria-label="Clear conversation"><Trash2 size={16} /></button>
+            <UserButton />
             <span className="rounded-lg border border-[#e3e8e1] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#748077]"><FileSearch size={12} className="mr-1 inline text-[#64856b]" /> Research assistant</span>
           </div>
         </header>
@@ -149,7 +170,7 @@ function Welcome({ onPrompt }) {
 function Message({ message }) {
   return (
     <article className="flex gap-3">
-      <div className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-xs font-bold ${message.role === "assistant" ? "bg-[#eaf2eb] text-[#5d8265]" : "bg-[#e9ece7] text-[#627067]"}`}>{message.role === "assistant" ? <Sparkles size={15} /> : "JD"}</div>
+      {message.role === "assistant" && <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#eaf2eb] text-[#5d8265]"><Sparkles size={15} /></div>}
       <div className="min-w-0 flex-1">
         <div className="mb-1.5 text-xs font-semibold text-[#49574d]">{message.role === "assistant" ? "Zeno research" : "You"}<span className="ml-2 font-normal text-[#a0a8a0]">{message.streaming ? "researching..." : message.stopped ? "stopped" : "just now"}</span></div>
         {message.streaming && !message.content ? <div className="flex gap-1 py-2"><i className="typing-dot" /><i className="typing-dot delay-1" /><i className="typing-dot delay-2" /></div> : <p className={`whitespace-pre-wrap text-sm leading-7 ${message.error ? "text-rose-500" : message.role === "user" ? "inline-block rounded-xl rounded-tl-sm bg-[#edf0eb] px-3.5 py-2 text-[#506055]" : "text-[#647168]"}`}>{message.content}</p>}

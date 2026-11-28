@@ -25,7 +25,7 @@ function errorMessage(error) {
   return error.message || "Chat request failed.";
 }
 
-export async function streamChat({ message, history, webSearch, signal, onToken, onDone }) {
+export async function streamChat({ message, history, webSearch, signal, getToken, onToken, onDone }) {
   let buffer = "";
   let receivedLength = 0;
   let receivedDone = false;
@@ -52,9 +52,12 @@ export async function streamChat({ message, history, webSearch, signal, onToken,
   }
 
   try {
+    const token = await getToken();
+    if (!token) throw new Error("Your session expired. Sign in again to continue.");
     const response = await api.post("/chat", { message, history, webSearch }, {
       responseType: "text",
       signal,
+      headers: { Authorization: `Bearer ${token}` },
       onDownloadProgress: (event) => {
         const responseType = event.event?.target?.getResponseHeader?.("content-type") || "";
         if (responseType && !responseType.includes("text/event-stream")) return;

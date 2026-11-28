@@ -35,4 +35,6 @@ Open `http://localhost:5173` for the showcase or `http://localhost:5173/workspac
 
 Set `OPENROUTER_API_KEY` in `backend/.env` for chat responses. `TAVILY_API_KEY` is also required when web search is enabled.
 
+Code reviews, project plans, and requests for web research require the **Search the web** toggle in the workspace. When it is off, the backend asks the user to turn it on and resend the request. The guard is enforced by the chat API as well as described in the assistant instructions.
+
 Create a production frontend build with `pnpm --dir frontend build`.
