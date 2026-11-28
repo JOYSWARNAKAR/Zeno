@@ -6,6 +6,9 @@ import { chatRouter } from "./routes/chatRoutes.js";
 const allowedOrigins = [
   process.env.FRONTEND_URL,
   "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:4173",
+  "http://127.0.0.1:4173",
 ].filter(Boolean);
 
 function sendJson(res, statusCode, body, extraHeaders = {}) {
@@ -50,7 +53,17 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (url.pathname === "/api/chat") {
+  if (url.pathname === "/api/chat" && req.method !== "POST") {
+    sendJson(
+      res,
+      405,
+      { error: "Chat requires an authenticated POST request. Send a message from the workspace." },
+      { Allow: "POST" }
+    );
+    return;
+  }
+
+  if (url.pathname === "/api/chat" && req.method === "POST") {
     await chatRouter(req, res);
     return;
   }
