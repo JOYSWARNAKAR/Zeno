@@ -42,7 +42,7 @@ const server = http.createServer(async (req, res) => {
     `http://${req.headers.host || "localhost"}`
   );
 
-  if (req.method === "GET" && url.pathname === "/api/health") {
+  if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/api/health")) {
     sendJson(res, 200, {
       status: "ok",
       service: "zeno-backend",

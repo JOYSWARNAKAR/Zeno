@@ -1,10 +1,12 @@
 import axios from "axios";
 
+const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
+
 const api = axios.create({
   // Vite proxies /api to the Node backend during local development.
   // Set VITE_API_URL to the backend origin when the frontend and backend are hosted separately.
-  baseURL: import.meta.env.VITE_API_URL
-    ? `${import.meta.env.VITE_API_URL.replace(/\/$/, "")}/api`
+  baseURL: API_URL
+    ? `${API_URL}/api`
     : "/api",
 });
 
