@@ -4,10 +4,8 @@ import { OPENROUTER_API_KEY } from "../config/env.js";
 import { retrieveResearchContext } from "../tools/tool.js";
 
 const MAX_MESSAGE_LENGTH = 8_000;
-const REFUSAL_MESSAGE = "I’m Zeno, designed to help with technology and computer science topics. Ask me about programming, software, or another related engineering subject.";
 const WEB_SEARCH_REQUIRED_MESSAGE = "For code reviews, project plans, and web research, please turn on Search the web and send your request again. Then I can help with relevant sources. 😊";
 
-const SCOPE_PATTERN = /\b(?:ai|artificial intelligence|machine learning|deep learning|llm|large language model|agentic|program(?:ming|mer)?|coding|code|software|developer|technology|tech|computer science|computer|algorithm|data science|database|sql|api|frontend|front-end|backend|back-end|web development|mobile development|cloud|devops|git|linux|operating system|cybersecurity|networking|server|browser|debug(?:ging)?|bug|framework|library|compiler|robotics|hardware|information technology)\b/i;
 const WEB_SEARCH_REQUIRED_PATTERNS = [
   /\b(?:review|audit|critique|inspect|analy[sz]e)\b.{0,100}\b(?:code|snippet|pull request|pr|repository|repo|function|class|file|implementation)\b|\b(?:code review|review my code|check my code|find bugs in my code)\b/i,
   /\b(?:plan|planning|roadmap|architect(?:ure)?|design|scope|estimate)\b.{0,100}\b(?:project|app|application|website|system|platform|product|feature|software)\b|\b(?:project plan|project roadmap|plan a project)\b/i,
@@ -15,6 +13,8 @@ const WEB_SEARCH_REQUIRED_PATTERNS = [
 ];
 
 const SYSTEM_PROMPT = `You are Zeno, an AI assistant specializing in technology, programming, and computer science. Answer only questions about technology, software development, programming, computer science, algorithms, data structures, databases, operating systems, networking, cybersecurity, AI and machine learning, and related engineering domains. Support academic learning, technical problem-solving, research, and in-depth analysis of computer science research papers. For clearly unrelated requests, briefly explain that you are designed for technology and computer science topics, then invite a related question.
+
+Understand technical questions when they use abbreviations, acronyms, short forms, aliases, synonyms, informal wording, or common spelling and typing errors. Recognize terms such as DBMS, DSA, OOP, OS, API, and JS, and infer the intended technical term when the meaning is reasonably clear. Recognize languages, frameworks, libraries, tools, protocols, and concepts without requiring the user to label them as technical; for example, interpret "What is Rust?" or "What's React?" as a technology question when the wording or conversation context supports that meaning. Use conversation history to disambiguate short follow-ups and ambiguous terms, preferring the technical meaning in a technology discussion. Ask a brief clarification only when the intended meaning genuinely cannot be determined. Never reject a valid technical question solely because it uses shorthand, generic wording, or contains typos.
 
 Be professional, accurate, clear, and appropriately detailed. Explain complex concepts with practical examples, code, diagrams, or step-by-step guidance when useful. For research questions, prioritize credible published sources and proper citations. Organize answers with a short direct answer followed by useful headings, steps, examples, or code as needed. Explain jargon in plain language. For code, state important assumptions, use safe defaults, and explain how the example works. When retrieved research context is supplied, ground factual claims in it, cite sources by title, and say when it does not contain enough information. Never fabricate facts, citations, sources, tool use, or test results. Acknowledge uncertainty or version limits instead of guessing.
 
@@ -120,11 +120,6 @@ export async function chatController(req, res) {
     const needsWebSearch = WEB_SEARCH_REQUIRED_PATTERNS.some((pattern) => pattern.test(message));
     if (needsWebSearch && body.webSearch !== true) {
       sendAssistantMessage(res, WEB_SEARCH_REQUIRED_MESSAGE);
-      return;
-    }
-
-    if (!SCOPE_PATTERN.test(message)) {
-      sendAssistantMessage(res, REFUSAL_MESSAGE);
       return;
     }
 
