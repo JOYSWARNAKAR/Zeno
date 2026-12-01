@@ -10,6 +10,30 @@
 
 @layer base { * { box-sizing: border-box; } html { scroll-behavior: smooth; } body { margin: 0; font-family: "DM Sans", sans-serif; } button, textarea { font: inherit; } }
 .side-label { @apply px-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#96a096]; }
+.markdown-response > :first-child { margin-top: 0; }
+.markdown-response > :last-child { margin-bottom: 0; }
+.markdown-response p,
+.markdown-response ul,
+.markdown-response ol,
+.markdown-response blockquote,
+.markdown-response pre,
+.markdown-response table { margin: .75rem 0; }
+.markdown-response h2 { margin: 1.25rem 0 .5rem; font-size: 1.125rem; font-weight: 700; line-height: 1.5; color: #405247; }
+.markdown-response h3 { margin: 1rem 0 .4rem; font-size: 1rem; font-weight: 700; line-height: 1.5; color: #405247; }
+.markdown-response ul,
+.markdown-response ol { padding-left: 1.5rem; }
+.markdown-response ul { list-style: disc; }
+.markdown-response ol { list-style: decimal; }
+.markdown-response li + li { margin-top: .25rem; }
+.markdown-response a { color: #386548; text-decoration: underline; text-underline-offset: 2px; }
+.markdown-response blockquote { border-left: 3px solid #b5cdb9; padding-left: .75rem; color: #748078; }
+.markdown-response :not(pre) > code { border-radius: .25rem; background: #edf0eb; padding: .1rem .3rem; font-size: .9em; }
+.markdown-response pre { max-width: 100%; overflow-x: auto; border-radius: .6rem; background: #1b251e; padding: .85rem 1rem; color: #e4ebe4; font-size: .85em; line-height: 1.6; }
+.markdown-response pre code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.markdown-response table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.markdown-response th,
+.markdown-response td { border: 1px solid #dfe5dd; padding: .4rem .65rem; text-align: left; }
+.markdown-response th { background: #f2f5f1; font-weight: 600; }
 .research-paper-grid { background-image: linear-gradient(rgba(79,112,87,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(79,112,87,.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to bottom, black, transparent 82%); }
 .research-window { animation: rise-in .75s cubic-bezier(.2,.7,.2,1) both; }
 .research-feature { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }

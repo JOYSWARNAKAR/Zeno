@@ -2,6 +2,8 @@ import { ArrowUp, BookOpen, Check, FileSearch, Globe2, Plus, Search, Sparkles, S
 import { useEffect, useRef, useState } from "react";
 import { UserButton, useAuth } from "@clerk/react";
 import { Link } from "react-router-dom";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Logo } from "../components/Logo";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { WorkspaceSidebar } from "../components/WorkspaceSidebar";
@@ -174,7 +176,7 @@ function Message({ message }) {
       {message.role === "assistant" && <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#eaf2eb] text-[#5d8265]"><Sparkles size={15} /></div>}
       <div className="min-w-0 flex-1">
         <div className="mb-1.5 text-xs font-semibold text-[#49574d]">{message.role === "assistant" ? "Zeno research" : "You"}<span className="ml-2 font-normal text-[#a0a8a0]">{message.streaming ? "researching..." : message.stopped ? "stopped" : "just now"}</span></div>
-        {message.streaming && !message.content ? <div className="flex gap-1 py-2"><i className="typing-dot" /><i className="typing-dot delay-1" /><i className="typing-dot delay-2" /></div> : <p className={`whitespace-pre-wrap text-sm leading-7 ${message.error ? "text-rose-500" : message.role === "user" ? "inline-block rounded-xl rounded-tl-sm bg-[#edf0eb] px-3.5 py-2 text-[#506055]" : "text-[#647168]"}`}>{message.content}</p>}
+        {message.streaming && !message.content ? <div className="flex gap-1 py-2"><i className="typing-dot" /><i className="typing-dot delay-1" /><i className="typing-dot delay-2" /></div> : message.role === "assistant" ? <div className={`markdown-response text-sm leading-7 ${message.error ? "text-rose-500" : "text-[#647168]"}`}><ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown></div> : <p className="inline-block whitespace-pre-wrap rounded-xl rounded-tl-sm bg-[#edf0eb] px-3.5 py-2 text-sm leading-7 text-[#506055]">{message.content}</p>}
         {message.sources?.length > 0 && <div className="mt-3"><p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#7b927d]"><Globe2 size={12} /> Sources explored</p><div className="flex flex-wrap gap-2">{message.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="rounded-lg border border-[#e1e7df] bg-white px-2.5 py-1.5 text-[10px] text-[#718077] hover:border-[#a6c1aa] hover:text-[#426b4d]">↗ {source.title}</a>)}</div></div>}
       </div>
     </article>
