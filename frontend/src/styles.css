@@ -65,3 +65,5 @@ html[data-theme="dark"] .dark-toggle:hover { background: #29382c !important; }
 html[data-theme="dark"] input,
 html[data-theme="dark"] textarea { color: #e4ebe4; }
 html[data-theme="dark"] .research-paper-grid { opacity: .45; }
+html[data-theme="dark"] .markdown-response h2,
+html[data-theme="dark"] .markdown-response h3 { color: #fff; font-weight: 700; }
