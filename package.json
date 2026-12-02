@@ -14,12 +14,13 @@
   "license": "ISC",
   "packageManager": "pnpm@10.15.0",
   "dependencies": {
-    "@langchain/google-genai": "^2.3.2",
+    "@langchain/core": "^1.5.1",
+    "@langchain/langgraph": "^1.7.6",
     "@langchain/openai": "^1.5.13",
-    "@langchain/openrouter": "^0.4.13",
+    "@langchain/tavily": "^1.2.1",
     "@tavily/core": "^0.7.13",
     "dotenv": "^18.0.3",
     "langchain": "^1.5.12",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   }
 }
