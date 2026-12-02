@@ -8,7 +8,7 @@ export function ShowcaseNav() {
   return (
     <header className="absolute inset-x-0 top-0 z-20 px-5 py-5 sm:px-8 lg:px-12">
       <nav className="mx-auto flex max-w-7xl items-center justify-between">
-        <Link to="/"><Logo /></Link>
+        <Logo />
         <div className="flex items-center gap-2 md:gap-6">
           <div className="hidden items-center gap-8 text-sm text-[#748078] md:flex">
             <a href="#how-it-works" className="transition hover:text-[#294c37]">How it works</a>

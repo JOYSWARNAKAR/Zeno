@@ -1,7 +1,6 @@
 import { ArrowUp, BookOpen, Check, FileSearch, Globe2, Plus, Search, Sparkles, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { UserButton, useAuth } from "@clerk/react";
-import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Logo } from "../components/Logo";
@@ -114,7 +113,7 @@ export function WorkspacePage() {
       <main className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-[68px] shrink-0 items-center justify-between border-b border-[#e5e8e2] bg-white/75 px-5 sm:px-8">
           <div className="flex items-center gap-3">
-            <Link to="/" className="md:hidden"><Logo /></Link>
+            <div className="md:hidden"><Logo /></div>
             <span className="hidden h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_#34d399] md:block" />
             <div>
               <span className="hidden text-sm font-semibold text-[#344139] sm:block">Research desk</span>
