@@ -9,6 +9,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @layer base { * { box-sizing: border-box; } html { scroll-behavior: smooth; } body { margin: 0; font-family: "DM Sans", sans-serif; } button, textarea { font: inherit; } }
+button:not(:disabled), a[href], [role="button"]:not([aria-disabled="true"]), [role="link"]:not([aria-disabled="true"]), input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled), select:not(:disabled), summary, label[for] { cursor: pointer; }
 .side-label { @apply px-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#96a096]; }
 .user-message { display: inline-block; max-width: min(100%, 48rem); overflow-wrap: anywhere; white-space: pre-wrap; border: 1px solid #dfe6df; border-radius: 1rem .95rem .95rem .25rem; background: #f1f4f0; padding: .7rem .95rem; color: #405247; font-size: .875rem; line-height: 1.75rem; }
 .markdown-response > :first-child { margin-top: 0; }
