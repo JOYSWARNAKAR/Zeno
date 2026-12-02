@@ -1,4 +1,4 @@
-import { ArrowUp, BookOpen, Check, FileSearch, Globe2, Plus, Search, Sparkles, Square } from "lucide-react";
+import { ArrowUp, BookOpen, Check, Copy, FileSearch, Globe2, Pencil, Plus, Search, Sparkles, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { UserButton, useAuth } from "@clerk/react";
 import ReactMarkdown from "react-markdown";
@@ -23,6 +23,8 @@ export function WorkspacePage() {
   const [input, setInput] = useState("");
   const [webSearch, setWebSearch] = useState(false);
   const [sending, setSending] = useState(false);
+  const [editingMessageIndex, setEditingMessageIndex] = useState(null);
+  const [copiedMessageId, setCopiedMessageId] = useState(null);
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
   const requestControllerRef = useRef(null);
@@ -48,11 +50,35 @@ export function WorkspacePage() {
     if (!sending) {
       clearChatHistory(userId);
       setMessages([]);
+      setEditingMessageIndex(null);
+      setInput("");
     }
   }
 
   function stop() {
     requestControllerRef.current?.abort();
+  }
+
+  async function copyMessage(content, messageId) {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopiedMessageId(messageId);
+      window.setTimeout(() => setCopiedMessageId((current) => current === messageId ? null : current), 1500);
+    } catch {
+      setCopiedMessageId(null);
+    }
+  }
+
+  function editMessage(index, content) {
+    if (sending) return;
+    setEditingMessageIndex(index);
+    setInput(content);
+    inputRef.current?.focus();
+  }
+
+  function cancelEdit() {
+    setEditingMessageIndex(null);
+    setInput("");
   }
 
   async function send(raw = input) {
@@ -63,9 +89,11 @@ export function WorkspacePage() {
     setSending(true);
     const controller = new AbortController();
     requestControllerRef.current = controller;
-    const history = messages.map(({ role, content }) => ({ role, content }));
-    setMessages((current) => [
-      ...current,
+    const previousMessages = editingMessageIndex === null ? messages : messages.slice(0, editingMessageIndex);
+    const history = previousMessages.map(({ role, content }) => ({ role, content }));
+    setEditingMessageIndex(null);
+    setMessages([
+      ...previousMessages,
       { role: "user", content: message },
       { role: "assistant", content: "", streaming: true },
     ]);
@@ -132,12 +160,16 @@ export function WorkspacePage() {
           <div className="mx-auto max-w-3xl">
             {messages.length === 0
               ? <Welcome onPrompt={send} />
-              : <div className="space-y-8 pb-8">{messages.map((message, index) => <Message key={`${message.role}-${index}`} message={message} />)}</div>}
+              : <div className="space-y-8 pb-8">{messages.map((message, index) => {
+                const messageId = `${message.role}-${index}`;
+                return <Message key={messageId} message={message} copied={copiedMessageId === messageId} canEdit={!sending} onCopy={() => copyMessage(message.content, messageId)} onEdit={() => editMessage(index, message.content)} />;
+              })}</div>}
           </div>
         </section>
 
         <div className="shrink-0 px-4 pb-5 sm:px-8">
           <form onSubmit={(event) => { event.preventDefault(); send(); }} className="mx-auto max-w-3xl rounded-2xl border border-[#dfe5dd] bg-white shadow-[0_8px_30px_-20px_rgba(39,75,49,.3)] transition focus-within:border-[#9cbaa1] focus-within:shadow-[#dae8dc]">
+            {editingMessageIndex !== null && <div className="flex items-center justify-between px-4 pt-3 text-xs text-[#748077]"><span>Editing question</span><button type="button" onClick={cancelEdit} className="rounded px-2 py-1 hover:bg-[#f1f3ef]">Cancel</button></div>}
             <textarea ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); send(); } }} placeholder="What would you like to research?" rows={2} className="block max-h-40 min-h-[64px] w-full resize-none bg-transparent px-4 pt-4 text-sm leading-6 outline-none placeholder:text-[#a3aca4]" />
             <div className="flex items-center justify-between gap-3 px-3 pb-3">
               <button type="button" onClick={() => setWebSearch((value) => !value)} aria-pressed={webSearch} className={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs transition ${webSearch ? "bg-[#eaf3eb] font-medium text-[#45704f]" : "text-[#88958b] hover:bg-[#f5f7f3] hover:text-[#526157]"}`}><Globe2 size={14} /> Search the web <span className="text-[10px]">{webSearch ? "On" : "Off"}</span></button>
@@ -169,12 +201,18 @@ function Welcome({ onPrompt }) {
   );
 }
 
-function Message({ message }) {
+function Message({ message, copied, canEdit, onCopy, onEdit }) {
   return (
     <article className="flex gap-3">
       {message.role === "assistant" && <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#eaf2eb] text-[#5d8265]"><Sparkles size={15} /></div>}
       <div className="min-w-0 flex-1">
-        <div className="mb-1.5 text-xs font-semibold text-[#49574d]">{message.role === "assistant" ? "Zeno research" : "You"}<span className="ml-2 font-normal text-[#a0a8a0]">{message.streaming ? "researching..." : message.stopped ? "stopped" : "just now"}</span></div>
+        <div className="mb-1.5 flex items-center justify-between gap-3 text-xs font-semibold text-[#49574d]">
+          <div>{message.role === "assistant" ? "Zeno research" : "You"}<span className="ml-2 font-normal text-[#a0a8a0]">{message.streaming ? "researching..." : message.stopped ? "stopped" : "just now"}</span></div>
+          {message.content && !message.streaming && <div className="flex items-center gap-1">
+            <button type="button" onClick={onCopy} aria-label={copied ? "Copied message" : "Copy message"} title={copied ? "Copied" : "Copy"} className="grid h-7 w-7 place-items-center rounded-md text-[#87938a] transition hover:bg-[#edf1eb] hover:text-[#405247]">{copied ? <Check size={14} /> : <Copy size={14} />}</button>
+            {message.role === "user" && <button type="button" onClick={onEdit} disabled={!canEdit} aria-label="Edit question" title="Edit question" className="grid h-7 w-7 place-items-center rounded-md text-[#87938a] transition hover:bg-[#edf1eb] hover:text-[#405247] disabled:cursor-not-allowed disabled:opacity-40"><Pencil size={14} /></button>}
+          </div>}
+        </div>
         {message.streaming && !message.content ? <div className="flex gap-1 py-2"><i className="typing-dot" /><i className="typing-dot delay-1" /><i className="typing-dot delay-2" /></div> : message.role === "assistant" ? <div className={`markdown-response text-sm leading-7 ${message.error ? "text-rose-500" : "text-[#647168]"}`}><ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown></div> : <p className="inline-block whitespace-pre-wrap rounded-xl rounded-tl-sm bg-[#edf0eb] px-3.5 py-2 text-sm leading-7 text-[#506055]">{message.content}</p>}
         {message.sources?.length > 0 && <div className="mt-3"><p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#7b927d]"><Globe2 size={12} /> Sources explored</p><div className="flex flex-wrap gap-2">{message.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="rounded-lg border border-[#e1e7df] bg-white px-2.5 py-1.5 text-[10px] text-[#718077] hover:border-[#a6c1aa] hover:text-[#426b4d]">↗ {source.title}</a>)}</div></div>}
       </div>
