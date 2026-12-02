@@ -12,8 +12,10 @@ import { clearChatHistory, loadChatHistory, saveChatHistory } from "../lib/chatH
 const suggestions = [
   ["Understand a concept", "Break down complex topics into simple explanations.", "Explain AI agents in simple terms."],
   ["Research the web", "Find recent information and summarize key points.", "Search the web for the latest AI development news."],
-  ["Review some code", "Think through problems and explore solutions.", "Help me review this code for bugs."],
-  ["Plan a project", "Turn an idea into clear, actionable steps.", "Give me a plan to build a full-stack project."],
+  ["Review some code", "Learn what makes code readable and maintainable.", "What makes a function easy to read and maintain?"],
+  ["Plan a project", "Explore the stages of building software.", "What are the key stages of building a software application?"],
+  ["Explore AI", "Ask about machine learning and intelligent systems.", "How do machine learning models learn from data?"],
+  ["Computer science basics", "Learn about algorithms and core CS concepts.", "What is the difference between a stack and a queue?"],
 ];
 
 export function WorkspacePage() {
