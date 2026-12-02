@@ -208,13 +208,13 @@ function Message({ message, copied, canEdit, onCopy, onEdit }) {
       <div className="min-w-0 flex-1">
         <div className="mb-1.5 flex items-center justify-between gap-3 text-xs font-semibold text-[#49574d]">
           <div>{message.role === "assistant" ? "Zeno research" : "You"}<span className="ml-2 font-normal text-[#a0a8a0]">{message.streaming ? "researching..." : message.stopped ? "stopped" : "just now"}</span></div>
-          {message.content && !message.streaming && <div className="flex items-center gap-1">
-            <button type="button" onClick={onCopy} aria-label={copied ? "Copied message" : "Copy message"} title={copied ? "Copied" : "Copy"} className="grid h-7 w-7 place-items-center rounded-md text-[#87938a] transition hover:bg-[#edf1eb] hover:text-[#405247]">{copied ? <Check size={14} /> : <Copy size={14} />}</button>
-            {message.role === "user" && <button type="button" onClick={onEdit} disabled={!canEdit} aria-label="Edit question" title="Edit question" className="grid h-7 w-7 place-items-center rounded-md text-[#87938a] transition hover:bg-[#edf1eb] hover:text-[#405247] disabled:cursor-not-allowed disabled:opacity-40"><Pencil size={14} /></button>}
-          </div>}
         </div>
         {message.streaming && !message.content ? <div className="flex gap-1 py-2"><i className="typing-dot" /><i className="typing-dot delay-1" /><i className="typing-dot delay-2" /></div> : message.role === "assistant" ? <div className={`markdown-response text-sm leading-7 ${message.error ? "text-rose-500" : "text-[#647168]"}`}><ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown></div> : <p className="inline-block whitespace-pre-wrap rounded-xl rounded-tl-sm bg-[#edf0eb] px-3.5 py-2 text-sm leading-7 text-[#506055]">{message.content}</p>}
         {message.sources?.length > 0 && <div className="mt-3"><p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#7b927d]"><Globe2 size={12} /> Sources explored</p><div className="flex flex-wrap gap-2">{message.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="rounded-lg border border-[#e1e7df] bg-white px-2.5 py-1.5 text-[10px] text-[#718077] hover:border-[#a6c1aa] hover:text-[#426b4d]">↗ {source.title}</a>)}</div></div>}
+        {message.content && !message.streaming && <div className="mt-2 flex items-center justify-end gap-1">
+          <button type="button" onClick={onCopy} aria-label={copied ? "Copied message" : "Copy message"} title={copied ? "Copied" : "Copy"} className="grid h-7 w-7 cursor-pointer place-items-center rounded-md text-[#87938a] transition hover:bg-[#edf1eb] hover:text-[#405247]">{copied ? <Check size={14} /> : <Copy size={14} />}</button>
+          {message.role === "user" && <button type="button" onClick={onEdit} disabled={!canEdit} aria-label="Edit question" title="Edit question" className="grid h-7 w-7 cursor-pointer place-items-center rounded-md text-[#87938a] transition hover:bg-[#edf1eb] hover:text-[#405247] disabled:cursor-not-allowed disabled:opacity-40"><Pencil size={14} /></button>}
+        </div>}
       </div>
     </article>
   );
