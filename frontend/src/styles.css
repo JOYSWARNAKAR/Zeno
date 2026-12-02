@@ -10,6 +10,7 @@
 
 @layer base { * { box-sizing: border-box; } html { scroll-behavior: smooth; } body { margin: 0; font-family: "DM Sans", sans-serif; } button, textarea { font: inherit; } }
 .side-label { @apply px-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#96a096]; }
+.user-message { display: inline-block; max-width: min(100%, 48rem); overflow-wrap: anywhere; white-space: pre-wrap; border: 1px solid #dfe6df; border-radius: 1rem .95rem .95rem .25rem; background: #f1f4f0; padding: .7rem .95rem; color: #405247; font-size: .875rem; line-height: 1.75rem; }
 .markdown-response > :first-child { margin-top: 0; }
 .markdown-response > :last-child { margin-bottom: 0; }
 .markdown-response p,
@@ -73,3 +74,4 @@ html[data-theme="dark"] .markdown-response :not(pre) > code { background: #34423
 html[data-theme="dark"] .markdown-response th,
 html[data-theme="dark"] .markdown-response td { border-color: #536357; color: #f0f4f0; }
 html[data-theme="dark"] .markdown-response th { background: #344238; }
+html[data-theme="dark"] .user-message { border-color: #405346; background: #26342a; color: #e7eee7; }
