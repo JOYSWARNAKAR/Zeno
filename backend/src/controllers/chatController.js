@@ -4,12 +4,14 @@ import { OPENROUTER_API_KEY } from "../config/env.js";
 import { retrieveResearchContext } from "../tools/tool.js";
 
 const MAX_MESSAGE_LENGTH = 8_000;
-const WEB_SEARCH_REQUIRED_MESSAGE = "For code reviews, project plans, and web research, please turn on Search the web and send your request again. Then I can help with relevant sources. 😊";
+const WEB_SEARCH_REQUIRED_MESSAGE = "To get accurate and up-to-date information, please turn on **Search the web** mode and ask your question again. 😊";
 
 const WEB_SEARCH_REQUIRED_PATTERNS = [
   /\b(?:review|audit|critique|inspect|analy[sz]e)\b.{0,100}\b(?:code|snippet|pull request|pr|repository|repo|function|class|file|implementation)\b|\b(?:code review|review my code|check my code|find bugs in my code)\b/i,
   /\b(?:plan|planning|roadmap|architect(?:ure)?|design|scope|estimate)\b.{0,100}\b(?:project|app|application|website|system|platform|product|feature|software)\b|\b(?:project plan|project roadmap|plan a project)\b/i,
   /\b(?:research|search|look up|find|gather)\b.{0,100}\b(?:the web|web|internet|online|sources|articles|papers|latest|recent|current)\b|\b(?:search the web|web research|online research|research the web)\b/i,
+  /\b(?:latest|newest|recent|current|up[- ]to[- ]date|as of today|right now|today|this week|this month)\b.{0,100}\b(?:news|updates?|research|papers?|studies|information|developments?|releases?|versions?|pricing|prices|events?)\b|\b(?:news|updates?|research|papers?|studies|information|developments?|releases?|versions?|pricing|prices|events?)\b.{0,100}\b(?:latest|newest|recent|current|up[- ]to[- ]date|today|this week|this month)\b/i,
+  /\b(?:news|updates?)\b/i,
 ];
 
 const SYSTEM_PROMPT = `You are Zeno, an AI assistant specializing in technology, programming, and computer science. Answer only questions about technology, software development, programming, computer science, algorithms, data structures, databases, operating systems, networking, cybersecurity, AI and machine learning, and related engineering domains. Support academic learning, technical problem-solving, research, and in-depth analysis of computer science research papers. For clearly unrelated requests, briefly explain that you are designed for technology and computer science topics, then invite a related question.
